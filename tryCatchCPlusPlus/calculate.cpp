@@ -7,40 +7,57 @@ int main()
 
 	//Take a user imput
 
-	int age;
+	int positiveNumber;
+	static const int operand = 40;
 
-	cout << "Enter age: " << endl;
+	cout << "Enter number: " << endl;
 
-	cin >> age;
+	cin >> positiveNumber;
 
 	// A simple try - catch block
 
 	try
 	{
-		if (age > 18)
+		if (positiveNumber > 0)
 		{
 
-			cout << "Access accepted. Age is: " << age << endl;
+			cout << "Measurement is: " << (operand / positiveNumber) << endl;
 
 		}
+
+		//Decide exception difference, produce error codes.
+
+		else if (positiveNumber == 0)
+
+			throw(100);
+
+		//Decide exception difference, produce error codes.
 
 		else
-		{
-			//throw the age to catch block not to crash program.  
 
-			throw(age);
-		}
+			throw(99);
 
 	}
 
 	//Do the processes inside of catch block (catch the throwing of the try block) if try block proceed faulty
 	//takes input that is the same type of throwed variable. 
 
-	catch (int restrictedAge)
+	catch (int faultNumber)
 	{
+		
+		if (faultNumber == 99)
+		{
+			cout << "Number is negative. Measurement is faulty (Code 99)." <<  endl;
+		
+			//finish program with return -1
 
-		cout << "Access denied. Your age is under 18: " << age << endl;
-	
+			return -1;
+		
+		}
+
+		else if (faultNumber == 100)
+			cout << "Number is 0. Measurement is out of range (Code 100)." << endl;
+
 	}
 
 	//Program will continue, processing without crash
