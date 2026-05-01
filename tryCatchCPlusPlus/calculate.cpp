@@ -2,68 +2,72 @@
 
 using namespace std;
 
+class errorClass
+{
+
+private:
+
+	string errorCode;
+
+public:
+	//add constructor
+	errorClass(string _errorClass)
+	{
+		string errorClass = _errorClass;
+	}
+	//add getter
+	string getErrorCode()
+	{
+		return errorCode;
+	}
+};
+
 int main()
 {
 
-	//Take a user imput
-
-	int positiveNumber;
-	static const int operand = 40;
-
-	cout << "Enter number: " << endl;
-
-	cin >> positiveNumber;
-
-	// A simple try - catch block
-
 	try
 	{
-		if (positiveNumber > 0)
-		{
 
-			cout << "Measurement is: " << (operand / positiveNumber) << endl;
+		int userInput;
+		
+		cout << "Enter a number: " << endl;
 
-		}
+		cin >> userInput;
+		
+		if (userInput < 0)
+			throw errorClass("Error Code: 99");
 
-		//Decide exception difference, produce error codes.
+		else if (userInput == 0)
+			throw errorClass("Error Code: 100");
 
-		else if (positiveNumber == 0)
+		else if (userInput == 1)
+			throw 101;
 
-			throw(100);
-
-		//Decide exception difference, produce error codes.
-
-		else
-
-			throw(99);
-
+		//to ensure program continues or does not continues with or without exception handled.
+		cout << "End of try" << endl;
 	}
 
-	//Do the processes inside of catch block (catch the throwing of the try block) if try block proceed faulty
-	//takes input that is the same type of throwed variable. 
-
-	catch (int faultNumber)
+	catch (errorClass errors)		          //Can be used only for errorClass objects
 	{
-		
-		if (faultNumber == 99)
-		{
-			cout << "Number is negative. Measurement is faulty (Code 99)." <<  endl;
-		
-			//finish program with return -1
 
-			return -1;
-		
-		}
-
-		else if (faultNumber == 100)
-			cout << "Number is 0. Measurement is out of range (Code 100)." << endl;
+		cout << "Exception (with class) catched. Exception Code: " << errors.getErrorCode() << endl;
 
 	}
 
-	//Program will continue, processing without crash
+	catch (int errors)						//Can be used for integer type variables.
+	{
 
-	cout << "Processes done." << endl;
+		cout << "Exception (with variable) catched. Exception Code: " << errors << endl;
 
-	return 0;
-
+	}
+	
+	/*
+	* 
+	if any type of the exception needs to be handled, use:
+	*
+	catch (...)
+	{
+		cout << "Exception catched." << endl;
+	}
+	*/
 }
